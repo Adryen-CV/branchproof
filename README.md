@@ -9,6 +9,8 @@
 
 BranchProof probes matching inputs through two ICU MessageFormat catalogs, then compares the data and rich-text tags on the selected paths. A pinned Knolo Knowledge Image supplies the probe policy, comparison groups and severities. Each finding carries the receipt for its rule.
 
+[Sample audit in English and Spanish](SAMPLE.md) · [Try the checker](#try-it) · [Request a catalog review](#catalog-review)
+
 ## Try it
 
 Open [review.html](review.html) locally to switch between the original and repaired results, with no server or installation. To reproduce them, use Node 22 or 24 with full ICU support and npm.
@@ -57,6 +59,16 @@ A receipt verifies retrieval and authorization integrity. It cannot certify tran
 ## Limits
 
 This is a bounded structural check for ICU messages. It cannot evaluate prose, currency or date styles, or every numeric input. Literal-only changes and rare plural cases outside the grid may be missed. Differences can be intentional. The checker currently caps each string at 8,192 UTF-16 code units and the policy caps each message at 4,096 combinations. Mixed numeric and text selectors on one variable are unsupported. Use trusted project catalogs.
+
+## Catalog review
+
+For teams shipping an English and Spanish interface, a **US$75 fixed-scope review** covers one pair of public flat JSON catalogs with up to 250 ICU message IDs. Receive a list of reproducible mismatches, suggested fixes for up to five affected messages and a rerun showing what changed. The review uses AI assistance and checks message structure. It does not certify translation quality.
+
+**Revisión de inglés a español por US$75.** Incluye hasta 250 mensajes de un par de archivos JSON públicos, un informe de fallos reproducibles, propuestas de corrección para un máximo de cinco mensajes y una segunda comprobación. La revisión con IA se centra en la estructura de los mensajes.
+
+[See the sample / Ver ejemplo](SAMPLE.md) · [Ask about availability / Consultar disponibilidad](https://github.com/Adryen-CV/branchproof/issues/new?template=catalog-review.yml)
+
+Inquiries are public and nonbinding. Share only the public project URL, locales and approximate key count. Keep payment and personal details private. Scope and timing must be confirmed before any work or payment. The checker remains free under Apache-2.0.
 
 ## License and provenance
 

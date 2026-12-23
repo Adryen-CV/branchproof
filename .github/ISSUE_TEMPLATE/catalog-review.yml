@@ -1,0 +1,32 @@
+name: Catalog review / Revisión de catálogo
+description: Ask about a US$75 English–Spanish ICU catalog review. Consulta sin compromiso.
+title: "[Catalog review] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This request is public. Only share material you are authorized to publish.
+        No payment is due for an inquiry. For ordinary software bugs, open a blank issue instead.
+
+        Esta consulta es pública y gratuita. No incluyas correos, teléfonos, datos de pago, claves ni archivos privados.
+  - type: input
+    id: project
+    attributes:
+      label: Public project URL / URL pública del proyecto
+      description: Link to the public repository or product. A project name alone is also fine.
+    validations:
+      required: true
+  - type: input
+    id: locales
+    attributes:
+      label: Languages / Idiomas
+      placeholder: en-US → es-PE
+    validations:
+      required: true
+  - type: input
+    id: size
+    attributes:
+      label: Approximate message count / Cantidad aproximada de mensajes
+      placeholder: "120"
+    validations:
+      required: true
