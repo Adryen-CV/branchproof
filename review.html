@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BranchProof · Translation review</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:900px;padding:36px 5%;color:#1a2140;background:#f5f4ee;font:17px/1.5 system-ui,sans-serif}
+nav,header,footer{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+nav{padding-bottom:18px;border-bottom:2px solid}nav strong{letter-spacing:-.6px;font-size:22px}nav small,header,footer,summary,label{font-size:14px;font-weight:650}
+h1{font-size:clamp(36px,6vw,62px);line-height:1.04;letter-spacing:-.055em;max-width:620px;margin:42px 0 20px}
+p{max-width:65ch;color:#48506b}code{font:14px/1.55 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+label{display:inline-block;background:#1a2140;color:white;border-radius:7px;padding:11px 16px;cursor:pointer}
+input{accent-color:#ed632f;vertical-align:middle;width:19px;height:19px;margin-right:8px}
+article{background:white;border:1px solid #deded8;border-radius:14px;padding:clamp(16px,4vw,30px);margin:22px 0}
+header span{padding:4px 11px;border-radius:20px;text-transform:uppercase;font-size:12px;letter-spacing:.08em}
+.block{background:#ffded4;color:#912710}.review{background:#ffedab;color:#695000}
+h2{font-size:clamp(21px,4vw,28px);letter-spacing:-.035em;margin-bottom:0}article p{margin-top:8px}
+section{display:grid;grid-template-columns:35px 1fr;background:#f3f5fb;border-radius:6px;margin:6px 0;padding:13px}
+b{font-size:13px}section.old{background:#fff1eb}section.new{background:#e6f8ea}
+footer{margin:16px 0;color:#495474}a{color:#2947b8;text-underline-offset:3px}summary{cursor:pointer}
+.new,#repair:checked~main .old{display:none}#repair:checked~main section.new{display:grid}#repair:checked~main span.new{display:inline}
+aside{font-size:14px;margin-top:30px;border-top:1px solid #bfbfb9;padding-top:16px}
+</style>
+<nav><strong>⑂ BranchProof</strong><small>ICU messages &nbsp; / &nbsp; EN → ES</small></nav>
+<h1>One note works.<br>Two lose the sender.</h1>
+<p>60 input checks across 5 messages found 3 differences. Compare the original findings with the corrected Spanish catalog. The examples below show the first input that exposed each issue.</p>
+<input id="repair" type="checkbox"><label for="repair">Show corrected translations and results</label>
+<main><article>
+  <header><span class="block">block</span> <code>inbox / n = 2</code></header>
+  <h2>Who sent the notes?</h2><p>The singular keeps the sender. The plural loses it. Even a full list of variable names would look right.</p>
+  <section><b>EN</b><code>{n, plural, =0 {Empty} one {{who} sent one note} other {{who} sent # notes}}</code></section>
+  <section class="old"><b>ES</b><code>{n, plural, =0 {Vacío} one {{who} envió una nota} other {Se enviaron # notas}}</code></section>
+  <section class="new"><b>ES</b><code>{n, plural, =0 {Vacío} one {{who} envió una nota} other {{who} envió # notas}}</code></section>
+  <footer><span class="old">Missing · argument / who</span>
+  <span class="new">Rechecked · 19 probes · sampled</span>
+  <a href="proof/valueflow.json">valueflow ↗</a></footer>
+  <details><summary>Why this rule?</summary><p>Compare the multiset of rendered arguments and choice inputs for one witness at a time. Word order can change. Retain formatting roles and the numeric owner and offset of each unquoted pound. A placeholder that survives only in the singular branch still loses data. Restore it where the counterexample points, then rerun. Never infer meaning from matching variable names alone.</p>
+  <code>qr_b92fd9694c0549c8b29bc16f</code></details></article>
+<article>
+  <header><span class="review">review</span> <code>order / all inputs</code></header>
+  <h2>Is the order ID still clickable?</h2><p>The ID is still there, but it moved outside the link. A reviewer can decide whether the smaller click target was intentional.</p>
+  <section><b>EN</b><code>Review &lt;link&gt;order {id}&lt;/link&gt;</code></section>
+  <section class="old"><b>ES</b><code>&lt;link&gt;Revisar pedido&lt;/link&gt; {id}</code></section>
+  <section class="new"><b>ES</b><code>Revisar &lt;link&gt;pedido {id}&lt;/link&gt;</code></section>
+  <footer><span class="old">Missing · scope / argument / id / in / link</span>
+  <span class="new">Rechecked · 1 probes · sampled</span>
+  <a href="proof/tagcontext.json">tagcontext ↗</a></footer>
+  <details><summary>Why this rule?</summary><p>Keep tag nesting and the enclosing tag path for each interpolated value. A label that moved outside a link can still be visible while losing its click target. Compare tag paths, not word order. Review changes with the UI owner. Even matching paths cannot tell you whether the literal words inside the link are appropriate.</p>
+  <code>qr_96223604db814035add99bd5</code></details></article>
+<article>
+  <header><span class="block">block</span> <code>count / n = 0</code></header>
+  <h2>Will the count display as a number?</h2><p>Apostrophes escape the pound sign. The user sees a literal # instead of a seat count.</p>
+  <section><b>EN</b><code>{n,plural, one {One seat} other {# seats}}</code></section>
+  <section class="old"><b>ES</b><code>{n,plural, one {Un asiento} other {'#' asientos}}</code></section>
+  <section class="new"><b>ES</b><code>{n,plural, one {Un asiento} other {# asientos}}</code></section>
+  <footer><span class="old">Missing · pound / n / 0</span>
+  <span class="new">Rechecked · 19 probes · sampled</span>
+  <a href="proof/valueflow.json">valueflow ↗</a></footer>
+  <details><summary>Why this rule?</summary><p>Compare the multiset of rendered arguments and choice inputs for one witness at a time. Word order can change. Retain formatting roles and the numeric owner and offset of each unquoted pound. A placeholder that survives only in the singular branch still loses data. Restore it where the counterexample points, then rerun. Never infer meaning from matching variable names alone.</p>
+  <code>qr_b92fd9694c0549c8b29bc16f</code></details></article></main>
+<aside><strong>What passed?</strong> The dispatch and items messages preserve values even when word order changes. A clean sample cannot guarantee a correct translation.
+<p>This offline report was generated from both fixture runs. The receipts verify which rules were retrieved. Run <code>npm test</code> to reproduce the checks.</p>
+<a href="proof/index.json">Knolo proof index ↗</a> · <a href="rules/paths.md">Probe policy ↗</a><p>Image SHA-256 <code>869743a6650f5ff0b8b2e6d3203ca710fb301ef2d1a2d1ace18d74c91fbf6783</code></p></aside></html>

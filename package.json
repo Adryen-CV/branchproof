@@ -1,0 +1,23 @@
+{
+  "name": "branchproof",
+  "version": "1.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test test.mjs",
+    "demo": "node cli.mjs",
+    "rebuild": "node proof.mjs"
+  },
+  "dependencies": {
+    "@formatjs/icu-messageformat-parser": "3.5.23",
+    "@knolo/box": "0.1.4",
+    "@knolo/cli": "6.2.13",
+    "@knolo/core": "6.2.7",
+    "@knolo/mcp": "0.2.6",
+    "@modelcontextprotocol/sdk": "1.32.3"
+  }
+}

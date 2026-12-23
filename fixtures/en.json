@@ -1,0 +1,7 @@
+{
+  "inbox": "{n, plural, =0 {Empty} one {{who} sent one note} other {{who} sent # notes}}",
+  "order": "Review <link>order {id}</link>",
+  "dispatch": "{channel,select, email {To {name}} other {For {name}}}",
+  "items": "{n,plural, one {One file} other {# files}} in {folder}",
+  "count": "{n,plural, one {One seat} other {# seats}}"
+}
